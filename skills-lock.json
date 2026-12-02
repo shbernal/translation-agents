@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "skills": {
+    "charcheck-upstream": {
+      "source": "./node_modules/charcheck",
+      "sourceType": "local",
+      "computedHash": "753ee0168ec7f345f937a24e40a0fe62f506d49036252899ce94993586510690"
+    },
+    "ts-xlsx-upstream": {
+      "source": "./node_modules/@shbernal/ts-xlsx",
+      "sourceType": "local",
+      "computedHash": "fbfca5f385c74f3d808795017a0bad3cbee9e8b069dec5efb14ed5ccde3a0f7d"
+    },
+    "typography-check": {
+      "source": "./node_modules/@shbernal/typography",
+      "sourceType": "local",
+      "computedHash": "b997dd3667d803d88082462370d727b28269d887ef4961bcf5637e77a754b37e"
+    }
+  }
+}

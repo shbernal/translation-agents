@@ -1,0 +1,21 @@
+# Normalize all text files to LF in the repo and on checkout.
+# `eol=lf` overrides a machine's core.autocrlf=true (the Git-for-Windows
+# default on this box), which was re-CRLF-ing files and breaking `biome check`.
+* text=auto eol=lf
+
+# Binary assets: never touch line endings.
+*.xlsx binary
+*.xls binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.gz binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.sqlite binary
+*.sqlite3 binary

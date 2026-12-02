@@ -1,0 +1,8 @@
+# Our own packages, whose releases are trusted the day they are published: the
+# hold exists to let a stranger's compromised release be caught by somebody else
+# first, and there is no stranger here.
+minimumReleaseAgeExclude:
+  - '@shbernal/ts-xlsx@1.1.0 || 1.2.0 || 1.3.1'
+  - charcheck@0.0.2 || 0.1.0 || 0.2.2 || 0.2.3 || 0.2.5
+  - '@shbernal/typography@0.1.1 || 0.1.2 || 0.3.0'
+  - translation-harness@0.3.0

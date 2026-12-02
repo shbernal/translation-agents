@@ -1,0 +1,33 @@
+{
+  "field": "sectionTitle",
+  "sourceLang": "Dutch",
+  "targetLang": "French",
+  "entries": {
+    "Algemeen": "Généralités",
+    "Belangrijke entiteiten": "Entités importantes",
+    "Essentiële entiteiten": "Entités essentielles",
+    "Evaluatie": "Évaluation",
+    "Handhaving ten aanzien van belangrijke entiteiten": "Contrôle du respect des obligations à l'égard des entités importantes",
+    "Handhaving ten aanzien van de verplichtingen, bedoeld in artikel 24, tweede tot en met zesde lid": "Contrôle du respect des obligations visées à l'article 24, paragraphes 2 à 6",
+    "Handhaving ten aanzien van entiteiten die domeinnaamregistratiediensten verlenen": "Contrôle du respect des obligations à l'égard des entités fournissant des services d'enregistrement de noms de domaine",
+    "Handhaving ten aanzien van essentiële entiteiten": "Contrôle du respect des obligations à l'égard des entités essentielles",
+    "Informatie-uitwisseling tussen entiteiten": "Échange d'informations entre entités",
+    "Informatieverstrekking in verband met meldingen": "Communication d'informations en lien avec les notifications",
+    "Informeren van ontvangers van diensten": "Information des destinataires des services",
+    "Inwerkingtreding onderdelen van de Wet bestuur en toezicht rechtspersonen": "Entrée en vigueur de parties de la Wet bestuur en toezicht rechtspersonen",
+    "Inwerkingtreding zorgplicht ten aanzien van instellingen voor hoger onderwijs": "Entrée en vigueur de l'obligation de vigilance à l'égard des établissements d'enseignement supérieur",
+    "Meldplicht": "Obligation de notification",
+    "Nadere regels": "Règles complémentaires",
+    "Overgangsrecht": "Droit transitoire",
+    "Overig": "Divers",
+    "Samenwerking en informatie-uitwisseling met betrekking tot CSIRT’s": "Coopération et échange d'informations en ce qui concerne les CSIRT",
+    "Samenwerking en informatie-uitwisseling met betrekking tot de bevoegde autoriteit": "Coopération et échange d'informations en ce qui concerne l'autorité compétente",
+    "Samenwerking en informatie-uitwisseling met betrekking tot instanties": "Coopération et échange d'informations en ce qui concerne les instances",
+    "Sectorspecifieke rechtshandelingen en ontheffing": "Actes juridiques sectoriels et dérogation",
+    "Taken en bevoegdheden van het CSIRT en de bevoegde autoriteit bij significante incidenten en significante cyberdreigingen": "Missions et pouvoirs du CSIRT et de l'autorité compétente en cas d'incidents importants et de cybermenaces importantes",
+    "Totstandkoming nationaal register": "Établissement du registre national",
+    "Vrijwillige meldingen": "Notifications volontaires",
+    "Wijzigingen bestaande wetgeving": "Modifications de la législation existante",
+    "Wijzigingen van de NIS2-richtlijn": "Modifications de la directive SRI 2"
+  }
+}

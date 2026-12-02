@@ -1,0 +1,10 @@
+node_modules/
+data/work/
+data/output/
+# Agent skills vendored out of a dependency by `npx skills add`. Derived, like
+# node_modules: `skills-lock.json` is the tracked record. It restores
+# `.agents/skills/` on its own; `.claude/skills/` needs the per-agent add.
+.claude/skills/
+.agents/skills/
+*.log
+.DS_Store

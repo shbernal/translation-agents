@@ -1,0 +1,6 @@
+# Language card. `source` and `target` restate config.ts and are held to it by
+# test/languages.test.ts; `prompts` is the language prompts/*.md are written in,
+# and a flow refuses to launch unless it is `source` or `target`.
+source: English
+target: French
+prompts: English

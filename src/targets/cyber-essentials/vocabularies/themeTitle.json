@@ -1,0 +1,12 @@
+{
+  "field": "themeTitle",
+  "sourceLang": "English",
+  "targetLang": "French",
+  "entries": {
+    "Firewalls": "Pare-feu",
+    "Malware protection": "Protection contre les logiciels malveillants",
+    "Secure Configuration": "Configuration sécurisée",
+    "Security Update Management": "Gestion des mises à jour de sécurité",
+    "User Access Control": "Contrôle des accès utilisateurs"
+  }
+}

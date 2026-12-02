@@ -1,0 +1,33 @@
+{
+  "field": "sectionTitle",
+  "sourceLang": "Dutch",
+  "targetLang": "English",
+  "entries": {
+    "Algemeen": "General",
+    "Belangrijke entiteiten": "Important entities",
+    "Essentiële entiteiten": "Essential entities",
+    "Evaluatie": "Evaluation",
+    "Handhaving ten aanzien van belangrijke entiteiten": "Enforcement in respect of important entities",
+    "Handhaving ten aanzien van de verplichtingen, bedoeld in artikel 24, tweede tot en met zesde lid": "Enforcement in respect of the obligations referred to in Article 24(2) to (6)",
+    "Handhaving ten aanzien van entiteiten die domeinnaamregistratiediensten verlenen": "Enforcement in respect of entities providing domain name registration services",
+    "Handhaving ten aanzien van essentiële entiteiten": "Enforcement in respect of essential entities",
+    "Informatie-uitwisseling tussen entiteiten": "Information sharing between entities",
+    "Informatieverstrekking in verband met meldingen": "Provision of information in connection with reports",
+    "Informeren van ontvangers van diensten": "Informing recipients of services",
+    "Inwerkingtreding onderdelen van de Wet bestuur en toezicht rechtspersonen": "Entry into force of parts of the Wet bestuur en toezicht rechtspersonen",
+    "Inwerkingtreding zorgplicht ten aanzien van instellingen voor hoger onderwijs": "Entry into force of the duty of care with respect to higher education institutions",
+    "Meldplicht": "Reporting obligation",
+    "Nadere regels": "Further rules",
+    "Overgangsrecht": "Transitional law",
+    "Overig": "Miscellaneous",
+    "Samenwerking en informatie-uitwisseling met betrekking tot CSIRT’s": "Cooperation and information sharing with regard to CSIRTs",
+    "Samenwerking en informatie-uitwisseling met betrekking tot de bevoegde autoriteit": "Cooperation and information exchange with regard to the competent authority",
+    "Samenwerking en informatie-uitwisseling met betrekking tot instanties": "Cooperation and information sharing in relation to bodies",
+    "Sectorspecifieke rechtshandelingen en ontheffing": "Sector-specific legal acts and exemption",
+    "Taken en bevoegdheden van het CSIRT en de bevoegde autoriteit bij significante incidenten en significante cyberdreigingen": "Tasks and powers of the CSIRT and the competent authority in the case of significant incidents and significant cyber threats",
+    "Totstandkoming nationaal register": "Establishment of the national register",
+    "Vrijwillige meldingen": "Voluntary notifications",
+    "Wijzigingen bestaande wetgeving": "Amendments to existing legislation",
+    "Wijzigingen van de NIS2-richtlijn": "Amendments to the NIS2 Directive"
+  }
+}

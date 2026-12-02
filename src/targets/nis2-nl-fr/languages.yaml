@@ -1,0 +1,13 @@
+# Fiche de langues. `source` et `target` reprennent config.ts et y sont tenus par
+# test/languages.test.ts ; `prompts` est la langue dans laquelle prompts/*.md
+# sont rédigés, et un traitement refuse de démarrer si ce n'est pas `source` ou
+# `target`.
+#
+# Néerlandais en entrée, français en sortie, invites en français. L'autre choix
+# licite était des invites en néerlandais ; la langue de destination a été
+# retenue pour que le modèle reste dans le registre qu'il rédige, et pour qu'une
+# formulation partagée avec la cible anglaise ne puisse pas passer de l'une à
+# l'autre sans que cela se voie.
+source: Dutch
+target: French
+prompts: French

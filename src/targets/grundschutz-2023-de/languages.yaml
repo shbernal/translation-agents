@@ -1,0 +1,12 @@
+# Language card. `source` and `target` restate config.ts and are held to it by
+# test/languages.test.ts; `prompts` is the language prompts/*.md are written in,
+# and a flow refuses to launch unless it is `source` or `target`.
+#
+# This target is the one that does not satisfy the rule, recorded rather than
+# argued away: its German corpus and its French output are the two languages in
+# the room, and both prompts are written in English. The pass that produced the
+# committed corpus ran before the card existed; the next one will not launch
+# until translate.md and review.md are rewritten in German or in French.
+source: German
+target: French
+prompts: English

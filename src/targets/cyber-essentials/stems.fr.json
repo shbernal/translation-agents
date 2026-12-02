@@ -1,0 +1,21 @@
+{
+  "targetLang": "French",
+  "note": "Lead-ins quoted by child requirements. Hand-checked: each one is the grammatical head of every bullet beneath it. Regenerate the source workbook after editing (node scripts/build-cyber-essentials-workbook.ts).",
+  "entries": {
+    "1.1": "Pour tous les pare-feu (ou équipements réseau dotés d’une fonctionnalité de pare-feu), votre organisation doit :",
+    "1.1.2": "empêcher l’accès à l’interface d’administration (utilisée pour gérer la configuration du pare-feu) depuis Internet, à moins qu’il existe un besoin professionnel clair et documenté et que l’interface soit protégée par l’un des contrôles suivants :",
+    "2.1": "Votre organisation doit gérer de manière proactive ses ordinateurs et ses équipements réseau. Vous devez régulièrement :",
+    "2.2": "Vous devez protéger votre méthode d’authentification choisie (qui peut être l’authentification biométrique, un mot de passe ou un code PIN) contre les attaques par force brute. Lorsque cela est configurable, il est recommandé d’appliquer l’une des mesures suivantes :",
+    "3.1": "Vous devez vous assurer que tous les logiciels dans le périmètre sont tenus à jour. Tous les logiciels sur les appareils dans le périmètre doivent :",
+    "3.1.4": "être mis à jour, y compris les correctifs de vulnérabilités, dans un délai de 14 jours* après leur publication, lorsque :",
+    "4.1": "Cela signifie que votre organisation doit :",
+    "4.2": "Voici quelques exemples courants d’authentification sans mot de passe :",
+    "4.4": "Il existe quatre types de facteurs supplémentaires à prendre en compte :",
+    "4.7": "Lorsque l’authentification est effectuée au moyen d’un mot de passe, il est recommandé de mettre en place les mesures de protection suivantes :",
+    "4.7.1": "protéger les mots de passe contre les attaques par force brute en mettant en œuvre au moins une des mesures suivantes :",
+    "4.7.2": "utiliser des contrôles techniques pour gérer la qualité des mots de passe. Cela comprendra l’un des éléments suivants :",
+    "4.7.3": "aider les utilisateurs à choisir des mots de passe uniques pour leurs comptes professionnels en :",
+    "5.2": "Si vous utilisez une solution antimalware pour protéger votre appareil, elle doit être configurée pour :",
+    "5.3": "Seules les applications approuvées, limitées par la signature de code, sont autorisées à s’exécuter sur les appareils. Vous devez :"
+  }
+}

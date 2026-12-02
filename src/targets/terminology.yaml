@@ -1,0 +1,1024 @@
+title: Shared French terminology pack (security frameworks)
+intro: |
+  Single source of truth for one French canon, reached from more than one source
+  language. Every target in it translates into French (NIST SP 800-53, Cyber
+  Essentials, ...); most read English, and the Grundschutz German-source target
+  reads BSI's own German. Each translation enriches the others: by default a
+  term authored for one framework applies to all. Three scoping fields keep this useful:
+    only:   [target-id, ...]  restrict a niche term to the listed targets
+                              (absent = shared with every target).
+    except: [target-id, ...]  withhold the term from the listed targets; every
+                              other target takes it, including ones added later.
+                              For a term that is right in general but that one
+                              closed corpus already renders differently, where an
+                              allowlist would need extending forever. Mutually
+                              exclusive with `only`.
+    origin: [target-id, ...]  provenance label, informational only; surfaced in
+                              findings and the rendered note as "(origine: ...)".
+                              A scoped term with no origin shows its `only` list.
+  The source side is per language, and absence is non-participation, not
+  fallback:
+    source:    [...]  the English form(s). Required.
+    source_de: [...]  the German form(s), taken from the corpus rather than from
+                      a dictionary. An entry without it is skipped by the German
+                      missing-canonical scan and renders with no source side, so
+                      no English word reaches a German reviewer's prompt; its
+                      `avoid` rule still fires, because `avoid` reads the French.
+  Canonical forms follow an official French source where one exists (ANSSI,
+  CERT-FR, EUR-Lex, CNIL, OQLF, RGPD); `avoid` records the tempting
+  mistranslation, `variants` other attested forms. Obvious one-to-one terms
+  live in the translate prompt, not here. Regenerate each target's
+  terminology.md with `termbase-render` after every edit.
+
+terms:
+  # --- Framework structure (NIST-specific) --------------------------------
+  - domain: Framework structure
+    source: [control]
+    target: [contrôle]
+    only: [nist-sp800-53]
+
+  - domain: Framework structure
+    source: [control enhancement]
+    target: [amélioration de contrôle]
+    only: [nist-sp800-53]
+
+  - domain: Framework structure
+    source: [common control]
+    target: [contrôle commun]
+    only: [nist-sp800-53]
+
+  - domain: Framework structure
+    source: [organization-defined]
+    target: [défini par l'organisation]
+    only: [nist-sp800-53]
+
+  - domain: Framework structure
+    source: [security and privacy]
+    target: [sécurité et protection de la vie privée]
+    only: [nist-sp800-53]
+
+  - domain: Framework structure
+    source: [policy and procedures]
+    target: [politique et procédures]
+    only: [nist-sp800-53]
+
+  - domain: Framework structure
+    source: [Assignment]
+    target: [Affectation]
+    only: [nist-sp800-53]
+
+  - domain: Framework structure
+    source: [Selection]
+    target: [Sélection]
+    only: [nist-sp800-53]
+
+  # --- Architecture and access --------------------------------------------
+  - domain: Architecture and access
+    source: [secure zone]
+    source_de: [Sicherheitszone]
+    target: [zone sécurisée]
+
+  - domain: Architecture and access
+    source: [jump server]
+    source_de: [Sprungserver]
+    target: [serveur de rebond]
+    avoid: [serveur de saut]
+    sources: [ANSSI]
+
+  - domain: Architecture and access
+    source: [segmentation, network segmentation]
+    source_de: [Segmentierung, Netzsegmentierung]
+    target: [segmentation réseau]
+    note: "ne pas systématiser cloisonnement: l'ANSSI distingue le cloisonnement réseau physique de la segmentation réseau logique"
+    sources: [ANSSI]
+
+  - domain: Architecture and access
+    source: [hardware security module, HSM]
+    target: [module matériel de sécurité]
+    note: "garder l'acronyme HSM"
+
+  - domain: Architecture and access
+    source: [information system, system]
+    target: [système d'information, système]
+    only: [nist-sp800-53]
+
+  - domain: Architecture and access
+    source: [system component]
+    target: [composant du système]
+    only: [nist-sp800-53]
+
+  # --- Hardening and vulnerabilities --------------------------------------
+  - domain: Hardening and vulnerabilities
+    source: [hardening]
+    source_de: [Härtung]
+    target: [durcissement des systèmes, durcissement des applications]
+    note: "durcissement applicatif accepté en titre"
+    avoid: [renforcement]
+    sources: [ANSSI]
+
+  - domain: Hardening and vulnerabilities
+    source: [security update, security patch]
+    source_de: [Sicherheitsupdate]
+    target: [mise à jour de sécurité, correctif de sécurité]
+    avoid: [patch, rustine]
+
+  - domain: Hardening and vulnerabilities
+    source: [vulnerability scanning]
+    target: [scan de vulnérabilités, analyse automatisée de vulnérabilités]
+    note: "employée seule, analyse de vulnérabilités perd le sens automatisé"
+    avoid: [analyse de vulnérabilités]
+    sources: [EUR-Lex]
+
+  - domain: Hardening and vulnerabilities
+    source: [penetration testing]
+    source_de: [Penetrationstest]
+    target: [test d'intrusion]
+    avoid: [test de pénétration]
+    sources: [ANSSI]
+
+  # --- Access control principles ------------------------------------------
+  - domain: Access control principles
+    source: [least privilege]
+    source_de: [Minimalprinzip]
+    target: [moindre privilège]
+    avoid: [privilège minimum]
+
+  - domain: Access control principles
+    source: [need-to-know]
+    target: [besoin d'en connaître]
+    avoid: [besoin de savoir]
+    sources: [ANSSI]
+
+  - domain: Access control principles
+    source: [separation of duties]
+    source_de: [Funktionstrennung]
+    target: [séparation des tâches]
+
+  - domain: Access control principles
+    source: [entitlements]
+    target: [habilitations]
+    note: "contexte IAM / gouvernance; droits d'accès quand la source vise des permissions individuelles"
+
+  - domain: Access control principles
+    source: [authorisation, authorization]
+    source_de: [Berechtigung, Berechtigungen]
+    target: [habilitations]
+    note: "la notion IAM générale, celle que l'entrée Berechtigungskonzept suppose sans la nommer. autorisations, droits d'accès et privilèges rendent chacun un autre terme de la source et ne sont pas des synonymes disponibles ici"
+    variants: [droits]
+    avoid: [autorisations]
+    sources: [BSI IT-Grundschutz (DE)]
+    only: [grundschutz-2023-de]
+    origin: [grundschutz-2023-de]
+
+  - domain: Access control principles
+    source: [access right, access rights]
+    source_de: [Zugriffsrecht, Zugriffsrechte]
+    target: [droits d'accès]
+    note: "réservé au droit d'accès proprement dit, et donc à ne pas employer pour la notion IAM générale, qui rend habilitations. Qualifier le complément partout où la ligne distingue plusieurs sortes d'accès, comme le demande la consigne dédiée : la forme qualifiée reste la bonne et ne doit pas être ramenée à la forme nue"
+    variants: [droits d'accès aux données]
+    only: [grundschutz-2023-de]
+    origin: [grundschutz-2023-de]
+
+  - domain: Access control principles
+    source: [multi-factor authentication]
+    source_de: [Mehr-Faktor-Authentisierung, Multi-Faktor-Authentisierung]
+    source_nl: [multifactorauthenticatie]
+    target: [authentification multifacteur]
+
+  # --- Threats and detection ----------------------------------------------
+  - domain: Threats and detection
+    source: [malware]
+    source_de: [Schadsoftware, Schadprogramm]
+    target: [logiciel malveillant]
+    variants: [maliciel]
+
+  - domain: Threats and detection
+    source: [anti-malware]
+    source_de: [Virenschutzprogramm]
+    target: [protection contre les logiciels malveillants, solution antimalware]
+    avoid: [anti-logiciel malveillant]
+    sources: [ANSSI CyberDico]
+
+  - domain: Threats and detection
+    source: [lateral movement]
+    target: [déplacement latéral]
+
+  - domain: Threats and detection
+    source: [person-in-the-middle attack]
+    target: [attaque par interposition]
+    note: "MitM"
+    variants: [homme-du-milieu, attaque par interception]
+    avoid: [attaque de la personne au milieu]
+    sources: [CERT-FR, ANSSI CyberDico, OQLF]
+
+  - domain: Threats and detection
+    source: [logging and monitoring, logging]
+    source_de: [Protokollierung]
+    target: [journalisation et supervision, journalisation]
+    note: "ne pas traduire logging par connexion (faux ami)"
+    variants: [supervision]
+
+  - domain: Threats and detection
+    source: [logs]
+    source_de: [Protokollierungsdaten, Protokolldaten, Logdaten]
+    target: [journaux]
+
+  - domain: Threats and detection
+    source: [intrusion detection system, IDS]
+    source_de: [Intrusion Detection System, Angriffserkennungssystem]
+    target: [système de détection d'intrusion]
+    note: "garder les acronymes IDS / NIDS / HIDS"
+
+  - domain: Threats and detection
+    source: [endpoint]
+    target: [terminal, équipement terminal]
+    note: "poste de travail seulement si l'endpoint est un poste; point de terminaison pour un endpoint API / réseau"
+
+  # --- Data protection ----------------------------------------------------
+  - domain: Data protection
+    source: [data at rest]
+    source_de: [Data-at-Rest]
+    target: [données au repos]
+
+  - domain: Data protection
+    source: [data in transit]
+    source_de: [Data-in-Motion]
+    target: [données en transit]
+
+  - domain: Data protection
+    source: [cleartext]
+    source_de: [Klartext]
+    target: [en clair]
+    avoid: [texte clair]
+
+  - domain: Data protection
+    source: [sensitive data]
+    source_de: [sensible Daten]
+    target: [données sensibles]
+    note: "cybersécurité générale; sous le RGPD, données sensibles désigne un sous-ensemble précis des données personnelles, pas toutes les données personnelles"
+    sources: [CNIL]
+
+  - domain: Data protection
+    source: [personally identifiable information, PII]
+    source_de: [personenbezogene Daten]
+    source_nl: [persoonsgegevens]
+    target: [données à caractère personnel]
+    avoid: [informations permettant d'identifier personnellement]
+    sources: [RGPD]
+    origin: [nist-sp800-53]
+
+  # --- Operations and governance ------------------------------------------
+  - domain: Operations and governance
+    source: [staff screening]
+    target: [vérification des antécédents du personnel]
+    avoid: [criblage]
+
+  - domain: Operations and governance
+    source: [outsourcing, outsourced activity]
+    source_de: [Outsourcing]
+    target: [externalisation, activité externalisée]
+
+  - domain: Operations and governance
+    source: [incident response plan]
+    source_de: [Vorfallreaktionsplan]
+    target: [plan de réponse à incident]
+
+  - domain: Operations and governance
+    source: [threat landscape]
+    source_de: [Gefährdungslage]
+    target: [panorama des cybermenaces]
+    variants: [panorama de la cybermenace]
+    avoid: [panorama des menaces]
+    sources: [ANSSI, EUR-Lex]
+
+  - domain: Operations and governance
+    source: [contingency plan, contingency concept]
+    source_de: [Notfallplan, Notfallkonzept]
+    target: [plan de secours]
+    note: "plan de continuité est plus étroit. Le Grundschutz alterne Notfallplan et Notfallkonzept pour le même document (10 lignes), et l'anglais l'a rendu tantôt contingency concept tantôt business continuity concept : la tête -konzept donnant déjà plan (voir l'entrée Konzept), les deux mots allemands aboutissent au plan de secours déjà canonisé ici plutôt qu'à une seconde entrée libre d'en diverger"
+    avoid: [plan de contingence, concept de secours]
+    origin: [nist-sp800-53, grundschutz-2023-de]
+
+  # --- Enrichment round (gpt-5.6-sol high, curated) ------------------------
+  - domain: Threats and detection
+    source: [compromise, compromised]
+    source_de: [Kompromittierung]
+    target: [compromission, compromis, compromettre]
+    note: "compromission comme nom, compromis comme adjectif, compromettre comme verbe"
+    avoid: [compromissionnement]
+    sources: [ANSSI CyberDico]
+
+  - domain: Threats and detection
+    source: [attack pathway]
+    target: [chemin d'attaque]
+    note: "ne pas confondre avec vecteur d'attaque, qui désigne le moyen ou le point d'entrée initial"
+    avoid: [parcours d'attaque]
+    sources: [ANSSI]
+
+  - domain: Threats and detection
+    source: [insider threat]
+    target: [menace interne]
+    note: "menace d'initié convient pour une personne disposant d'un accès légitime ; menace interne est la forme générale"
+    avoid: [menace d'intérieur]
+
+  - domain: Access control principles
+    source: [credentials, authentication credentials]
+    source_de: [Anmeldeinformationen, Anmeldedaten]
+    target: [données d'authentification, secrets d'authentification]
+    note: "secret d'authentification pour un mot de passe, une clé ou un élément secret ; réserver identifiant au nom de compte"
+    variants: [éléments d'authentification, identifiants d'authentification]
+    avoid: [accréditations]
+    sources: [ANSSI, CNIL]
+
+  - domain: Access control principles
+    source: [privileged account, privileged access]
+    source_de: [privilegierte Konten]
+    target: [compte privilégié, accès privilégié]
+    note: "distinct du moindre privilège ; un accès privilégié peut exister sans compte privilégié"
+    variants: [compte à privilèges]
+    sources: [ANSSI]
+
+  - domain: Access control principles
+    source: [authentication token, hardware token, software token]
+    source_de: [Hardware-Token]
+    target: [jeton d'authentification, jeton matériel, jeton logiciel]
+    note: "token comme moyen d'authentification ; ne pas assimiler à un jeton d'accès de protocole"
+    variants: [jeton personnel]
+    avoid: [marqueur d'authentification]
+    sources: [CNIL, ANSSI]
+
+  - domain: Data protection
+    source: [authenticity]
+    source_de: [Authentizität]
+    target: [authenticité]
+    note: "propriété de sécurité, distincte de l'authentification (le mécanisme qui vérifie une identité ou une origine)"
+    avoid: [propriété d'authentification]
+    sources: [ANSSI CyberDico, EUR-Lex]
+
+  - domain: Operations and governance
+    source: [in-scope, out of scope]
+    target: [dans le périmètre, hors périmètre]
+    note: "périmètre au sens du champ d'application technique ou organisationnel"
+    variants: [relevant du périmètre]
+    avoid: [dans la portée, hors portée]
+    sources: [ANSSI]
+
+  - domain: Operations and governance
+    source: [third-party service provider, third party, third-party resource]
+    source_de: [Dritte, Drittanbietende]
+    target: [prestataire tiers, tiers, ressource tierce]
+    note: "contexte de services TIC ; prestataire externe possible si le statut réglementaire de tiers n'est pas pertinent. Employé en apposition (third-party firewall application), l'anglais se rend par l'adjectif seul : « application de pare-feu tierce »"
+    variants: [prestataire externe, tierce]
+    avoid: [troisième partie]
+    sources: [EUR-Lex]
+
+  - domain: Operations and governance
+    source: [managed service]
+    target: [infogérance, service d'infogérance]
+    note: "prestataire prenant contractuellement en charge l'exploitation de ressources informatiques"
+    avoid: [service géré, service managé]
+    sources: [ANSSI CyberDico]
+
+  - domain: Framework structure
+    source: [organisation]
+    source_de: [Institution]
+    source_nl: [organisatie]
+    target: [organisation]
+    note: "Institution est le terme générique du BSI pour l'entité qui applique la norme, entreprises et administrations confondues (339 lignes) ; ne pas le rétrécir à entreprise, qui exclut les administrations"
+    variants: [organisme, institution]
+    avoid: [entreprise]
+    sources: [BSI IT-Grundschutz (DE)]
+    origin: [grundschutz-2023-de]
+
+  - domain: Framework structure
+    source: [requirement]
+    source_de: [Anforderung]
+    target: [exigence]
+    note: "unité de base du compendium (457 lignes, dont les 290 lignes ENTFALLEN) ; besoin est réservé à Bedarf, voir besoin de protection, et prescription à Vorgabe"
+    origin: [grundschutz-2023-de]
+
+  - domain: Framework structure
+    source: [specifications]
+    source_de: [Vorgabe]
+    target: [spécification]
+    note: "Vorgabe (94 lignes, 57 modules) est ce que l'institution fixe elle-même, distinct de l'Anforderung que le compendium impose ; garder deux mots français pour deux mots allemands"
+    variants: [prescription]
+    origin: [grundschutz-2023-de]
+
+  - domain: Operations and governance
+    source: [protection needs]
+    source_de: [Schutzbedarf]
+    target: [besoin de protection]
+    note: "Schutzbedarf est le niveau déterminé par la Schutzbedarfsfeststellung, pas une exigence de sécurité quelconque"
+    avoid: [besoin de sécurité]
+    sources: [BSI IT-Grundschutz (DE)]
+    origin: [grundschutz-2023-de]
+
+  - domain: Operations and governance
+    source: [security policy]
+    source_de: [Sicherheitsrichtlinie]
+    target: [politique de sécurité]
+    note: "Richtlinie est la règle opposable ; à distinguer du Sicherheitskonzept, que l'allemand et le français séparent tous deux"
+    avoid: [directive de sécurité]
+    sources: [ISO 27001]
+    origin: [grundschutz-2023-de]
+
+  - domain: Operations and governance
+    source: [concept]
+    source_de: [Konzept]
+    target: [plan]
+    note: "faux ami. Le Konzept du BSI est le document que l'on rédige, approuve et tient à jour, jamais une notion : le corpus le construit avec entwickeln, erstellen, vorliegen, dokumentieren, anpassen, et parle d'Abweichungen vom Konzept (48 lignes, 29 modules). Le français concept n'accepte aucun de ces verbes - on ne rédige pas un concept et on n'en dévie pas. Konzept est en outre la tête de 28 composés du compendium (Kryptokonzept, Berechtigungskonzept, Notfallkonzept, Archivierungskonzept, Monitoringkonzept, Rollenkonzept...) : chacun donne plan de/d' + le modificateur, tête en français d'abord. L'eviter porte sur le mot nu, donc il couvre aussi les composés que cette liste ne nomme pas. Portée limitée aux deux cibles Grundschutz : l'anglais concept n'est pas le faux ami, et là où NIST écrit reference monitor concept ou risk management concepts il désigne bien une notion, que le français rend correctement par concept"
+    avoid: [concept]
+    sources: [BSI IT-Grundschutz (DE)]
+    only: [grundschutz-2023, grundschutz-2023-de]
+    origin: [grundschutz-2023-de]
+
+  - domain: Operations and governance
+    source: [security concept]
+    source_de: [Sicherheitskonzept]
+    target: [plan de sécurité]
+    note: "la tête -konzept rend plan, voir l'entrée Konzept. À distinguer de la Sicherheitsrichtlinie (politique de sécurité), que l'allemand et le français séparent tous deux : la Richtlinie est la règle opposable, le Konzept le document qui la met en oeuvre - c'est pourquoi politique de sécurité ne peut pas figurer ici en avoid sans dénoncer sa propre entrée, alors même que 4 des 21 lignes anglaises l'ont employé"
+    sources: [BSI IT-Grundschutz (DE)]
+    avoid: [concept de sécurité]
+    origin: [grundschutz-2023-de]
+
+  - domain: Operations and governance
+    source: [cryptographic concept, crypto concept]
+    source_de: [Kryptokonzept]
+    target: [plan cryptographique]
+    note: "modificateur adjectival et non complément de nom : Krypto- ne donne pas plan de cryptographie. Épinglé parce que le français ne se déduit pas de la tête plus le modificateur, contrairement à plan de migration ou plan d'archivage, que l'entrée Konzept suffit à couvrir"
+    avoid: [concept cryptographique]
+    sources: [BSI IT-Grundschutz (DE)]
+    origin: [grundschutz-2023-de]
+
+  - domain: Operations and governance
+    source: [authorisation concept, authorization concept]
+    source_de: [Berechtigungskonzept]
+    target: [plan de gestion des habilitations]
+    note: "Berechtigung est l'habilitation (voir l'entrée habilitations), et le document décrit comment elles sont attribuées, revues et retirées : la gestion fait partie du terme. Deuxième composé en -konzept du corpus par diffusion (14 lignes, 13 modules) et français non déductible, d'où l'entrée"
+    variants: [plan des habilitations]
+    avoid: [concept d'autorisation, concept d'habilitation]
+    origin: [grundschutz-2023-de]
+
+  - domain: Operations and governance
+    source: [safeguard, measure]
+    source_de: [Maßnahme, Sicherheitsmaßnahme]
+    source_nl: [maatregel]
+    target: [mesure]
+    note: "l'anglais alterne safeguard et measure pour un seul mot allemand (122 lignes) ; le français garde mesure, et mesure de sécurité pour Sicherheitsmaßnahme"
+    sources: [ISO 27002]
+    origin: [grundschutz-2023-de]
+
+  - domain: Operations and governance
+    source: [IT Operation Department]
+    source_de: [IT-Betrieb]
+    target: [exploitation informatique]
+    note: "IT-Betrieb nomme la fonction qui exploite les systèmes (113 lignes), pas un service au sens organigramme ; l'anglais Department ajoute une structure que l'allemand ne dit pas"
+    sources: [BSI IT-Grundschutz (DE)]
+    origin: [grundschutz-2023-de]
+
+  - domain: Operations and governance
+    source: [employees]
+    source_de: [Mitarbeitende]
+    target: [collaborateur]
+    note: "le BSI emploie le participe épicène Mitarbeitende (142 lignes) ; collaborateur couvre aussi les agents publics, que l'Institution du BSI inclut, là où employé suppose un contrat de travail. Le corpus anglais est partagé entre employé (78), collaborateur (40) et personnel (42), d'où l'entrée. Ne pas doubler au féminin pour rendre l'épicène allemand ; employé n'est pas listé en avoid parce qu'il est aussi le participe passé du verbe"
+    variants: [personnel]
+    origin: [grundschutz-2023-de]
+
+  - domain: Operations and governance
+    source: [users]
+    source_de: [Benutzende]
+    target: [utilisateur]
+    note: "même participe épicène que Mitarbeitende (198 lignes) : le pluriel générique français suffit, ne pas écrire utilisateurs et utilisatrices"
+    avoid: [utilisatrice]
+    origin: [grundschutz-2023-de]
+
+  - domain: Operations and governance
+    source: [information domain]
+    source_de: [Informationsverbund]
+    target: [domaine d'information]
+    note: "périmètre du SMSI au sens du BSI : l'ensemble des objets d'infrastructure, d'organisation, de personnel et de technique. Seules 7 des 19 lignes anglaises s'accordent aujourd'hui, d'où l'entrée"
+    sources: [BSI IT-Grundschutz (DE)]
+    origin: [grundschutz-2023-de]
+
+  - domain: Data protection
+    source: [backup]
+    source_de: [Datensicherung, Datensicherungskonzept]
+    source_nl: [back-up]
+    target: [sauvegarde]
+    note: "Datensicherung est la sauvegarde, non la sécurisation : le calque inverse le sens. Datensicherungskonzept donne plan de sauvegarde, tête -konzept en français d'abord (voir l'entrée Konzept)"
+    avoid: [sécurisation des données]
+    origin: [grundschutz-2023-de]
+
+  - domain: Operations and governance
+    source: [decommissioning]
+    source_de: [Außerbetriebnahme, Aussonderung]
+    target: [mise hors service]
+    note: "deux mots allemands pour une seule mise hors service : Außerbetriebnahme (12 lignes) est l'arrêt d'exploitation, Aussonderung (10) le retrait du parc, et le compendium anglais les confond déjà sous decommissioning"
+    origin: [grundschutz-2023-de]
+
+  - domain: Data protection
+    source: [deletion]
+    source_de: [Löschung, Löschfrist, Löschkonzept]
+    target: [effacement]
+    variants: [suppression, effacer, supprimer]
+    note: "effacement est le registre RGPD/CNIL et la forme du module CON.6 Löschen und Vernichten ; suppression reste juste pour le retrait ordinaire d'un fichier ou d'un compte. 29 lignes disent effacement contre 24 suppression, d'où l'entrée. Vernichten (destruction) est un autre terme et n'entre pas ici. löschen désigne aussi l'extinction d'un incendie : INF.2.A30 (Löschung von Bränden, extinction) est un faux positif connu, 1 ligne sur 2125, et ne justifie pas de restreindre l'entrée"
+    origin: [grundschutz-2023-de]
+
+  - domain: Operations and governance
+    source: [intended use, intended purpose]
+    source_de: [Einsatzzweck]
+    target: [usage prévu]
+    variants: [finalité, usage]
+    note: "Einsatzzweck est l'usage prévu d'un système ou d'un composant ; finalité porte le sens RGPD de finalité du traitement, plus étroit et juste sur une partie des lignes seulement. 12 lignes disent usage prévu contre 8 finalité, d'où l'entrée"
+    origin: [grundschutz-2023-de]
+
+  - domain: Operations and governance
+    source: [Office product, Office application]
+    source_de: [Office-Produkt, Office-Anwendung]
+    target: [produit bureautique]
+    variants: [application bureautique, logiciel bureautique]
+    note: "classe générique de suites bureautiques, tous éditeurs confondus, et non le produit Microsoft : APP.1.1.A12 parle des fonctions intégrées à « einigen Office-Produkten », ce qui n'a de sens que pour une catégorie. Office-IT (IND, NET) est un autre terme, l'informatique de bureau opposée à l'informatique industrielle, et reste hors de cette entrée"
+    avoid: [produit Office]
+    origin: [grundschutz-2023-de]
+
+  # --- Grundschutz: terms the English source renders from German too thinly ---
+  # Each entry pins a reading its source obscures rather than a tempting
+  # mistranslation. The source phrases are deliberately the full distinctive
+  # wording, not the bare noun, so the scan fires on the real case and not on
+  # every legitimate use; each was measured to match one row of 2125 on both
+  # sides.
+  #
+  # The German-source pass re-read all six against BSI's own German (see the
+  # step 4 log). Three of them are traps in the German too, and now carry a
+  # source_de and both target ids; three existed only to repair the compendium's
+  # English and keep `only: [grundschutz-2023]`, because the German says the
+  # thing plainly and pinning it for the German target would be noise:
+  #   Herausgabe von Passwörtern - unambiguous in German, where `issuance`
+  #     inverted the sense. Not extended.
+  #   Revisionsdokumentation - yields `documentation de révision` directly,
+  #     where English `review documentation` suggested a summary. Not extended.
+  #   Brand- und Rauchabschnitte - the German names both zone types in all four
+  #     sentences; only the English dropped a word. Not extended.
+  - domain: Normative and legal wording
+    source: [not bound by an obligation, bound by an obligation]
+    # `Nicht verpflichtetes Fremdpersonal` carries the same trap: `verpflichtet`
+    # here is the formal undertaking under §§ 3, 4 VSA, not an obligation in
+    # general, and the published French rendered it `obligation`.
+    source_de: [nicht verpflichtetes Fremdpersonal]
+    target: [engagement formel de confidentialité]
+    note: "sens VSA : l'allemand Verpflichtung désigne l'engagement formel signé avant tout accès à des informations classifiées, non une obligation quelconque ; not bound by an obligation signifie que cet engagement n'a pas été souscrit"
+    variants: [formellement astreint au secret]
+    avoid: [soumis à une obligation]
+    sources: [VSA]
+    only: [grundschutz-2023, grundschutz-2023-de]
+    origin: [grundschutz-2023]
+
+  - domain: Normative and legal wording
+    source: [issuance of passwords]
+    target: [remise des mots de passe]
+    note: "l'allemand Herausgabe von Passwörtern désigne la remise d'un mot de passe sur demande, typiquement à une autorité frontalière ou judiciaire, et non sa délivrance à un utilisateur ; l'anglais issuance inverse le sens"
+    variants: [divulgation des mots de passe, communication des mots de passe]
+    avoid: [émission des mots de passe, délivrance des mots de passe]
+    sources: [BSI IT-Grundschutz (DE)]
+    only: [grundschutz-2023]
+    origin: [grundschutz-2023]
+
+  # --- Grundschutz: readings the first pass settled the wrong way ---
+  # Four corrections the completed pass surfaced, pinned here rather than edited
+  # into the four rows by hand: an entry reaches the reviewer on every run, a
+  # hand edit reaches it once. Each source form is the full distinctive wording,
+  # so all four were measured to fire on their own row and on no other across
+  # the 2125-row corpus. The first three source forms are defects in the
+  # compendium's English rather than terms of art; pinning the reading here is
+  # what keeps the French right without touching the English we publish beside
+  # it.
+  - domain: Physical and environmental security
+    source: [adequate fire and zones]
+    target: [zones coupe-feu et de confinement des fumées]
+    note: "l'anglais a perdu un mot : la phrase reprend les fire and smoke zones définies plus haut dans la même exigence, les deux types de zone sont donc visés et pas seulement le compartimentage coupe-feu"
+    sources: [BSI IT-Grundschutz (DE)]
+    only: [grundschutz-2023]
+    origin: [grundschutz-2023]
+
+  - domain: Physical and environmental security
+    source: [emergency data centre, alternative data centre]
+    source_de: [Ausweichrechenzentrum, Notfallrechenzentrum]
+    target: [centre de données de repli]
+    note: "une seule installation est décrite : la variation ne vient pas de l'anglais, l'allemand alterne déjà Ausweichrechenzentrum (6 occurrences) et Notfallrechenzentrum (1) sur la même ligne INF.2.A21 ; le français retient un terme unique au lieu de reproduire la variation"
+    avoid: [centre de données de secours]
+    sources: [BSI IT-Grundschutz (DE)]
+    only: [grundschutz-2023, grundschutz-2023-de]
+    origin: [grundschutz-2023]
+
+  - domain: Operations and governance
+    source: [review documentation]
+    target: [documentation de révision]
+    note: "l'allemand Revisionsunterlagen désigne le dossier conservé hors du répartiteur, où figurent précisément les informations que la documentation du répartiteur ne doit pas exposer ; ce n'est pas un résumé"
+    variants: [dossier de récolement]
+    avoid: [documentation de synthèse]
+    sources: [BSI IT-Grundschutz (DE)]
+    only: [grundschutz-2023]
+    origin: [grundschutz-2023]
+
+  - domain: Threats and detection
+    source: [logging violation]
+    source_de: [Protokollverletzung]
+    target: [violation de sécurité]
+    note: "la phrase précédente énumère Sicherheitsverletzungen et Verstöße gegen Access-Control-Listen, et celle-ci en reprend les deux types ; Protokollverletzung y occupe la place de Sicherheitsverletzung, le contexte étant déjà la journalisation. L'anglais logging violation traduit fidèlement l'allemand : la coquille est du BSI, pas du compendium, et le même correctif vaut donc pour les deux cibles"
+    avoid: [violation de journalisation]
+    sources: [BSI IT-Grundschutz (DE)]
+    only: [grundschutz-2023, grundschutz-2023-de]
+    origin: [grundschutz-2023]
+
+  # --- Cyber Essentials -----------------------------------------------------
+  # Authored against the Cyber Essentials corpus (79 requirements). Terms that
+  # any French security corpus would want are left unscoped; the two that name
+  # a device class the scheme itself defines are scoped to it.
+  - domain: Architecture and access
+    source: [firewall]
+    target: [pare-feu]
+    note: "invariable au pluriel. Ne pas proscrire coupe-feu : c'est le terme juste pour la protection incendie physique (porte, mur, clapet coupe-feu), que les modules INF.* du Grundschutz emploient correctement une vingtaine de fois. Seul le calque mur de feu vise bien le pare-feu réseau"
+    avoid: [mur de feu]
+    sources: [ANSSI CyberDico]
+    origin: [cyber-essentials]
+
+  - domain: Architecture and access
+    source: [boundary firewall]
+    target: [pare-feu périmétrique]
+    note: "le pare-feu placé en bordure du réseau, par opposition au pare-feu logiciel installé sur l'appareil lui-même"
+    avoid: [pare-feu de frontière, pare-feu limite]
+    only: [cyber-essentials]
+    origin: [cyber-essentials]
+
+  - domain: Architecture and access
+    source: [software firewall]
+    target: [pare-feu logiciel]
+    avoid: [pare-feu applicatif]
+    note: "pare-feu applicatif désigne un WAF, qui filtre le trafic HTTP d'une application ; ce n'est pas le sens ici"
+    only: [cyber-essentials]
+    origin: [cyber-essentials]
+
+  - domain: Access control principles
+    source: [passwordless authentication]
+    target: [authentification sans mot de passe]
+    origin: [cyber-essentials]
+
+  - domain: Access control principles
+    source: [passkey]
+    target: [clé d'accès]
+    note: "la clé d'accès FIDO2 ; distincte de la clé de sécurité matérielle, qui est le support physique"
+    avoid: [passe-clé, clé de passe]
+    sources: [OQLF]
+    origin: [cyber-essentials]
+
+  - domain: Access control principles
+    source: [brute-force attack, brute-force password guessing]
+    target: [attaque par force brute]
+    avoid: [attaque de force brute]
+    origin: [cyber-essentials]
+
+  - domain: Hardening and vulnerabilities
+    source: [allow list, allow listing, allow listed, application allow listing]
+    target: [liste d'autorisation]
+    note: "le scheme a retenu allow list plutôt que whitelist ; garder ce choix en français. Les formes fléchies sont listées séparément : le profil de correspondance anglais n'absorbe que le pluriel, si bien que allow list ne reconnaît ni allow-listed ni allow listing"
+    avoid: [liste blanche]
+    sources: [ANSSI]
+    origin: [cyber-essentials]
+    # Les deux corpus Grundschutz sont traduits et clos sur « liste blanche » /
+    # « liste noire » ; l'entrée n'y produirait que des signalements sans suite.
+    except: [grundschutz-2023, grundschutz-2023-de]
+
+  - domain: Hardening and vulnerabilities
+    source: [deny list]
+    target: [liste de blocage]
+    avoid: [liste noire]
+    sources: [ANSSI]
+    origin: [cyber-essentials]
+    except: [grundschutz-2023, grundschutz-2023-de]
+
+  - domain: Hardening and vulnerabilities
+    source: [code signing]
+    target: [signature de code]
+    origin: [cyber-essentials]
+
+  - domain: Threats and detection
+    source: [ransomware]
+    target: [rançongiciel]
+    variants: [logiciel rançonneur]
+    avoid: [ransomware]
+    sources: [ANSSI CyberDico]
+    origin: [cyber-essentials]
+
+  # --- NIS2 / Cyberbeveiligingswet (source néerlandaise) --------------------
+  # Canon ancré sur le texte français officiel de la directive (UE) 2022/2555.
+  # La loi néerlandaise transpose la directive : là où elle rend une notion que
+  # la directive définit, le français existe déjà et c'est celui-là qu'attend un
+  # praticien qui lit les deux côte à côte. Portée `only` pour les termes propres
+  # au régime NIS2 et à la légistique néerlandaise.
+
+  - domain: NIS2 - entités et champ d'application
+    source: [essential entity]
+    source_nl: [essentiële entiteit]
+    target: [entité essentielle]
+    avoid: [entité critique, entité vitale]
+    sources: [EUR-Lex 2022/2555]
+    note: "l'une des deux catégories créées par la directive, au régime de contrôle le plus lourd ; entité critique appartient à la directive (UE) 2022/2557 et désigne autre chose, d'où l'interdiction plutôt que la simple mise en garde"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - entités et champ d'application
+    source: [important entity]
+    source_nl: [belangrijke entiteit]
+    target: [entité importante]
+    avoid: [entité significative, entité majeure]
+    sources: [EUR-Lex 2022/2555]
+    note: "la plus légère des deux catégories ; important est ici la catégorie d'entité et ne doit pas être confondu avec incident important, qui est un autre terme défini"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - entités et champ d'application
+    source: [entity]
+    source_nl: [entiteit]
+    target: [entité]
+    avoid: [organisme, structure]
+    sources: [EUR-Lex 2022/2555]
+    note: "terme générique de la directive, défini pour couvrir aussi bien les personnes physiques que morales ; organisme le restreindrait"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - entités et champ d'application
+    source: [main establishment]
+    source_nl: [hoofdvestiging]
+    target: [établissement principal]
+    avoid: [siège social, siège principal, principal lieu d'activité]
+    sources: [EUR-Lex 2022/2555]
+    note: "critère de compétence de l'article 26 de la directive, donc un test juridique et non une description du lieu d'implantation"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - obligations
+    source: [duty of care]
+    source_nl: [zorgplicht]
+    target: [obligation de vigilance]
+    avoid: [devoir de soin, obligation de soin]
+    sources: [EUR-Lex 2022/2555]
+    note: "intitulé du chapitre qui porte les mesures de gestion des risques de l'article 21 ; zorgplicht est un terme établi du droit administratif néerlandais et devoir de soin en est le calque"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - obligations
+    source: [reporting obligation]
+    source_nl: [meldplicht]
+    target: [obligation de notification]
+    avoid: [obligation de signalement, obligation de déclaration]
+    sources: [EUR-Lex 2022/2555]
+    note: "l'article 23 de la directive est intitulé Obligations de notification en français ; l'anglais dit reporting, le français notification, et les deux canons ont été atteints séparément"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - incidents et menaces
+    source: [significant incident]
+    source_nl: [significant incident]
+    target: [incident important]
+    avoid: [incident significatif, incident majeur]
+    sources: [EUR-Lex 2022/2555]
+    note: "incident significatif est le calque de l'anglais ; le français officiel de la directive dit important, dont le seuil est fixé à l'article 23, paragraphe 3"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - incidents et menaces
+    source: [near miss]
+    source_nl: [bijna-incident]
+    target: [incident évité]
+    avoid: [quasi-incident, presque-incident, incident manqué]
+    sources: [EUR-Lex 2022/2555]
+    note: "défini à l'article 6, point 5, de la directive ; le néerlandais invite au calque quasi-incident, qui n'est pas le terme officiel"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - incidents et menaces
+    source: [cyber threat]
+    source_nl: [cyberdreiging]
+    target: [cybermenace]
+    sources: [EUR-Lex 2022/2555]
+    note: "distinct de cybermenace importante, terme défini séparément et aux conséquences de notification propres"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - incidents et menaces
+    source: [significant cyber threat]
+    source_nl: [significante cyberdreiging]
+    target: [cybermenace importante]
+    avoid: [cybermenace significative]
+    sources: [EUR-Lex 2022/2555]
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - systèmes et services
+    source: [network and information systems]
+    source_nl: [netwerk- en informatiesystemen]
+    target: [réseaux et systèmes d'information]
+    avoid: [systèmes de réseau et d'information, systèmes réseau et information]
+    sources: [EUR-Lex 2022/2555]
+    note: "terme-titre de la directive ; le trait d'union de netwerk- est une composition suspendue en néerlandais et ne se rend pas en français"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - systèmes et services
+    source: [security of network and information systems]
+    source_nl: [beveiliging van netwerk- en informatiesystemen]
+    target: [sécurité des réseaux et des systèmes d'information]
+    sources: [EUR-Lex 2022/2555]
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - systèmes et services
+    source: [managed service provider]
+    source_nl: [aanbieder van beheerde diensten]
+    target: [fournisseur de services gérés]
+    avoid: [prestataire de services gérés, infogéreur]
+    sources: [EUR-Lex 2022/2555]
+    note: "infogérance est le rendu du canon partagé pour managed service au sens commercial ; la directive emploie services gérés pour la catégorie d'entité réglementée, et c'est celle-ci qui est visée ici"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - systèmes et services
+    source: [managed security service provider]
+    source_nl: [aanbieder van beheerde beveiligingsdiensten]
+    target: [fournisseur de services de sécurité gérés]
+    sources: [EUR-Lex 2022/2555]
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - systèmes et services
+    source: [domain name registration services]
+    source_nl: [domeinnaamregistratiediensten]
+    target: [services d'enregistrement de noms de domaine]
+    sources: [EUR-Lex 2022/2555]
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - systèmes et services
+    source: [top-level domain name registries]
+    source_nl: [registers voor topleveldomeinnamen, register voor topleveldomeinnamen]
+    target: [registres de noms de domaine de premier niveau]
+    variants: [registres de noms de domaine de haut niveau]
+    sources: [EUR-Lex 2022/2555]
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - systèmes et services
+    source: [root name servers]
+    source_nl: [root-naamservers, rootnaamservers]
+    target: [serveurs racines]
+    sources: [EUR-Lex 2022/2555]
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - autorités et gouvernance
+    source: [competent authority]
+    source_nl: [bevoegde autoriteit]
+    target: [autorité compétente]
+    avoid: [autorité responsable, autorité de contrôle, autorité de surveillance]
+    sources: [EUR-Lex 2022/2555]
+    note: "autorité de contrôle est le terme du RGPD et désigne un autre organe ; le lecteur qui pratique les deux textes serait induit en erreur"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - autorités et gouvernance
+    source: [the Minister]
+    source_nl: [Onze Minister]
+    target: [le ministre]
+    avoid: [Notre ministre]
+    sources: [Cyberbeveiligingswet]
+    note: "la tournure néerlandaise fait parler la Couronne ; Notre ministre est un littéralisme inutilisable, et le nom du ministère suit à chaque occurrence, donc le ministre de ... est sans ambiguïté. Présent dans 48 lignes de ce corpus"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - légistique
+    source: [paragraph]
+    source_nl: [lid]
+    target: [paragraphe]
+    avoid: [membre, alinéa]
+    sources: [EUR-Lex 2022/2555]
+    note: "subdivision d'un article ; membre est le sens littéral du néerlandais et est faux. Dans un renvoi : artikel 72, eerste lid donne article 72, paragraphe 1"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - légistique
+    source: [point]
+    source_nl: [onderdeel]
+    target: [point]
+    avoid: [partie, élément]
+    sources: [EUR-Lex 2022/2555]
+    note: "subdivision lettrée d'un lid ; EUR-Lex écrit point c)"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - légistique
+    source: [Annex]
+    source_nl: [bijlage]
+    target: [annexe]
+    avoid: [appendice]
+    sources: [EUR-Lex 2022/2555]
+    note: "minuscule en français, contrairement à l'anglais ; les annexes 1 et 2 décident du secteur dont relève une entité, donc le renvoi doit rester repérable"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - légistique
+    source: [this Act]
+    source_nl: [deze wet]
+    target: [la présente loi]
+    avoid: [cette loi]
+    sources: [Cyberbeveiligingswet]
+    note: "la présente loi est la formule législative française ; cette loi relève de la langue courante"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - légistique
+    source: [the provisions laid down by or pursuant to this Act]
+    source_nl: [het bepaalde bij of krachtens deze wet]
+    target: [les dispositions fixées par la présente loi ou en vertu de celle-ci]
+    sources: [Cyberbeveiligingswet]
+    note: "formule législative néerlandaise figée couvrant d'un bloc la loi et ses textes délégués ; la traduire par morceaux fait perdre la délégation"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - légistique
+    source: [without prejudice to]
+    source_nl: [onverminderd]
+    target: [sans préjudice de]
+    avoid: [nonobstant, indépendamment de]
+    sources: [EUR-Lex 2022/2555]
+    note: "nonobstant inverse le sens : onverminderd X préserve X au lieu d'y déroger"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - légistique
+    source: [referred to in]
+    source_nl: [als bedoeld in, bedoeld in]
+    target: [visé à, visée à]
+    sources: [EUR-Lex 2022/2555]
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - légistique
+    source: [by order in council]
+    source_nl: [bij algemene maatregel van bestuur]
+    target: [par décret]
+    variants: [par mesure générale d'administration]
+    sources: [Cyberbeveiligingswet]
+    note: "l'AMvB néerlandaise est l'instrument de législation déléguée ; décret en est l'équivalent fonctionnel français, en minuscule car c'est une catégorie d'acte et non un titre"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - exécution
+    source: [binding instruction]
+    source_nl: [bindende aanwijzing]
+    target: [injonction contraignante]
+    avoid: [instruction contraignante, désignation contraignante]
+    sources: [EUR-Lex 2022/2555]
+    note: "aanwijzing signifie ailleurs dans cette loi la désignation d'une entité comme essentielle ; le sens répressif est donc épinglé à part pour que les deux ne se confondent pas"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - exécution
+    source: [order subject to a penalty payment]
+    source_nl: [last onder dwangsom]
+    target: [injonction assortie d'une astreinte]
+    avoid: [amende sous astreinte, ordre de paiement]
+    sources: [Algemene wet bestuursrecht]
+    note: "instrument du droit administratif néerlandais : une injonction qui déclenche une astreinte tant qu'elle n'est pas exécutée. Ce n'est pas une amende, qui est la bestuurlijke boete"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - exécution
+    source: [administrative fine]
+    source_nl: [bestuurlijke boete]
+    target: [amende administrative]
+    avoid: [sanction administrative pécuniaire]
+    sources: [EUR-Lex 2022/2555]
+    note: "astreinte est réservée au last onder dwangsom, pour que les deux instruments ne se réduisent pas à un seul mot"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - exécution
+    source: [infringement]
+    source_nl: [overtreding]
+    target: [manquement]
+    variants: [infraction]
+    avoid: [délit]
+    sources: [EUR-Lex 2022/2555]
+    note: "délit suppose une responsabilité pénale, que ce chapitre ne crée pas"
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]
+
+  - domain: NIS2 - exécution
+    source: [supervision]
+    source_nl: [toezicht]
+    target: [contrôle]
+    variants: [surveillance]
+    sources: [EUR-Lex 2022/2555]
+    only: [nis2-nl-fr]
+    origin: [nis2-nl-fr]

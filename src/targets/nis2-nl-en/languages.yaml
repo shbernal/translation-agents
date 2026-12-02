@@ -1,0 +1,11 @@
+# Language card. `source` and `target` restate config.ts and are held to it by
+# test/languages.test.ts; `prompts` is the language prompts/*.md are written in,
+# and a flow refuses to launch unless it is `source` or `target`.
+#
+# Dutch in, English out, prompts in English. The other legal choice was Dutch
+# prompts; the destination was picked so that the model stays in the register it
+# is writing, and so that wording shared with the French sibling target cannot
+# travel between them unnoticed.
+source: Dutch
+target: English
+prompts: English

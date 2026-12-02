@@ -1,0 +1,14 @@
+{
+  "field": "subHeading",
+  "sourceLang": "English",
+  "targetLang": "French",
+  "entries": {
+    "Anti-malware software (option for in scope devices running Windows or MacOS including servers, desktop computers, laptops)": "Logiciel anti-programme malveillant (option pour les appareils dans le périmètre fonctionnant sous Windows ou MacOS, y compris les serveurs, ordinateurs de bureau et ordinateurs portables)",
+    "Application allow listing (option for all in scope devices)": "Liste d'autorisation des applications (option pour tous les appareils dans le périmètre)",
+    "Computers and network devices": "Ordinateurs et appareils réseau",
+    "Device unlocking credentials": "Identifiants de déverrouillage des appareils",
+    "Multi-factor authentication (MFA)": "Authentification multifacteur (MFA)",
+    "Password-based authentication": "Authentification par mot de passe",
+    "Passwordless authentication": "Authentification sans mot de passe"
+  }
+}

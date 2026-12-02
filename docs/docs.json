@@ -1,0 +1,22 @@
+{
+  "name": "translation-agents",
+  "description": "Engineering documentation for the ingest, translate, review and export pipeline.",
+  "navigation": [
+    {
+      "group": "Start",
+      "pages": ["index", "architecture"]
+    },
+    {
+      "group": "The pipeline",
+      "pages": ["providers", "guardrails", "review", "workbooks"]
+    },
+    {
+      "group": "Languages",
+      "pages": ["terminology", "typography", "multilingual-sources"]
+    },
+    {
+      "group": "Practice",
+      "pages": ["operations", "grundschutz-2023-de", "cyber-essentials", "nis2-nl"]
+    }
+  ]
+}

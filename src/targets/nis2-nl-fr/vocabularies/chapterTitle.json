@@ -1,0 +1,23 @@
+{
+  "field": "chapterTitle",
+  "sourceLang": "Dutch",
+  "targetLang": "French",
+  "entries": {
+    "Aanwijzing en taken van instanties": "Désignation et missions des instances",
+    "Aanwijzing vertegenwoordiger": "Désignation du représentant",
+    "Algemeen": "Généralités",
+    "Begripsbepaling": "Définitions",
+    "Database met domeinnaamregistratiegegevens": "Base de données des données d'enregistrement de noms de domaine",
+    "Essentiële entiteiten en belangrijke entiteiten": "Entités essentielles et entités importantes",
+    "Handhaving": "Exécution",
+    "Nationaal register van essentiële entiteiten, belangrijke entiteiten en entiteiten die domeinnaamregistratiediensten verlenen": "Registre national des entités essentielles, des entités importantes et des entités fournissant des services d'enregistrement de noms de domaine",
+    "Nationale cyberbeveiligingsstrategie en nationaal plan voor grootschalige cyberbeveiligingsincidenten en crisisrespons": "Stratégie nationale de cybersécurité et plan national de réponse aux incidents et aux crises de cybersécurité de grande ampleur",
+    "Register van Enisa": "Registre de l'Enisa",
+    "Samenwerking en informatie-uitwisseling": "Coopération et échange d'informations",
+    "Significante incidenten, incidenten, bijna-incidenten, significante cyberdreigingen, cyberdreigingen en kwetsbaarheden": "Incidents importants, incidents, incidents évités de justesse, cybermenaces importantes, cybermenaces et vulnérabilités",
+    "Slotbepalingen": "Dispositions finales",
+    "Toepassingsbereik en jurisdictie": "Champ d'application et compétence juridictionnelle",
+    "Verwerking van gegevens": "Traitement des données",
+    "Zorgplicht en governance": "Obligation de vigilance et gouvernance"
+  }
+}

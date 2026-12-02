@@ -1,0 +1,394 @@
+title: Shared English terminology pack (security frameworks)
+intro: |
+  Single source of truth for one English canon, in the same shape and read by the
+  same machinery as the French pack next to it. Today one target publishes
+  English (`nis2-nl-en`, the Dutch NIS2 implementing Act), so every entry here is
+  anchored in Dutch. Nothing about the split is specific to that pair: a pack's
+  `target:` side is written in one language and nothing varies it, so a canon per
+  destination language is what the shape already implied.
+
+  Scoping is identical to the French pack and means the same things:
+    only:   [target-id, ...]  restrict a niche term to the listed targets
+                              (absent = shared with every target in this pack).
+    except: [target-id, ...]  withhold the term from the listed targets; every
+                              other target takes it, including ones added later.
+                              Mutually exclusive with `only`.
+    origin: [target-id, ...]  provenance label, informational only.
+
+  The source side is per language, and absence is non-participation, not
+  fallback:
+    source:    [...]  the English form(s), for a target reading English.
+    source_de: [...]  the German form(s).
+    source_nl: [...]  the Dutch form(s), taken from the corpus rather than from a
+                      dictionary. An entry without it is skipped by the Dutch
+                      missing-canonical scan and renders with no source side, so
+                      no word of a third language reaches a Dutch reader's
+                      prompt; its `avoid` rule still fires, because `avoid` reads
+                      the English.
+  An entry needs at least one of the three, not `source` specifically: these
+  entries are anchored in Dutch alone, and an English `source` beside an English
+  `target` would be the same word written twice.
+
+  **The authority for a NIS2 term is the official English text of Directive (EU)
+  2022/2555 on EUR-Lex, not a fresh translation of the Dutch.** The Dutch Act
+  transposes the Directive, so wherever it renders a defined concept the English
+  already exists and is what a practitioner reading the two side by side
+  expects. `avoid` records the tempting literal rendering of the Dutch;
+  `variants` other attested forms. Obvious one-to-one terms live in the translate
+  prompt, not here. Regenerate each target's terminology.md with `termbase-render`
+  after every edit.
+
+terms:
+  # --- Entities and scope ---------------------------------------------------
+  - domain: Entities and scope
+    source_nl: [essentiële entiteit]
+    target: [essential entity]
+    avoid: [critical entity, vital entity]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      One of the two categories the Directive creates, with the heavier
+      supervisory regime. `critical entity` is a different instrument's term
+      (Directive (EU) 2022/2557 on the resilience of critical entities), which is
+      why it is proscribed rather than merely discouraged.
+    origin: [nis2-nl-en]
+
+  - domain: Entities and scope
+    source_nl: [belangrijke entiteit]
+    target: [important entity]
+    avoid: [significant entity, major entity]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      The lighter of the two categories. `significant` is reserved in this corpus
+      for `significant incident`, so using it here would collide with a term of
+      art two articles away.
+    origin: [nis2-nl-en]
+
+  - domain: Entities and scope
+    source_nl: [entiteit]
+    target: [entity]
+    avoid: [organisation, organization, body]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      The Directive's own umbrella term, defined to cover natural and legal
+      persons alike; `organisation` narrows it.
+    origin: [nis2-nl-en]
+
+  - domain: Entities and scope
+    source_nl: [hoofdvestiging]
+    target: [main establishment]
+    avoid: [head office, headquarters, principal place of business]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      Article 26 of the Directive uses this to decide which member state has
+      jurisdiction, so it is a legal test rather than a description of where the
+      company sits.
+    origin: [nis2-nl-en]
+
+  - domain: Entities and scope
+    source_nl: [toepassingsbereik]
+    target: [scope]
+    variants: [scope of application]
+    sources: [EUR-Lex 2022/2555]
+    origin: [nis2-nl-en]
+
+  # --- Obligations ----------------------------------------------------------
+  - domain: Obligations
+    source_nl: [zorgplicht]
+    target: [duty of care]
+    avoid: [care obligation, obligation of care, duty of diligence]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      The chapter heading for the risk-management measures of Article 21. Dutch
+      administrative law uses `zorgplicht` as a settled term and `duty of care`
+      is its settled English counterpart.
+    origin: [nis2-nl-en]
+
+  - domain: Obligations
+    source_nl: [meldplicht]
+    target: [reporting obligation]
+    avoid: [notification duty, duty to notify, reporting duty]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      Article 23 is headed `Reporting obligations` in the Directive's English.
+      The Dutch keeps `melden` for the act itself, which is `to report` here and
+      not `to notify`.
+    origin: [nis2-nl-en]
+
+  - domain: Obligations
+    # Quoted, both sides: a comma inside a YAML flow sequence is an item
+    # separator, so the unquoted form silently became two entries that each
+    # matched half a clause.
+    source_nl: ['passende en evenredige technische, operationele en organisatorische maatregelen']
+    target: ['appropriate and proportionate technical, operational and organisational measures']
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      Article 21(1) verbatim. The whole phrase is the standard of conduct, so it
+      is pinned as one entry rather than four adjectives.
+    origin: [nis2-nl-en]
+
+  # --- Incidents and threats ------------------------------------------------
+  - domain: Incidents and threats
+    source_nl: [significant incident]
+    target: [significant incident]
+    avoid: [major incident, serious incident]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      Article 23(3) defines the threshold. The Dutch and the English happen to
+      coincide, which is exactly why it is worth pinning: a translator smoothing
+      the repetition is what would break it.
+    origin: [nis2-nl-en]
+
+  - domain: Incidents and threats
+    source_nl: [bijna-incident]
+    target: [near miss]
+    avoid: [near-incident, near incident, close call]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      Defined in Article 6(5) of the Directive. The literal `near-incident` is
+      the calque the Dutch invites and is not the Directive's word.
+    origin: [nis2-nl-en]
+
+  - domain: Incidents and threats
+    source_nl: [significante cyberdreiging]
+    target: [significant cyber threat]
+    sources: [EUR-Lex 2022/2555]
+    origin: [nis2-nl-en]
+
+  - domain: Incidents and threats
+    source_nl: [cyberdreiging]
+    target: [cyber threat]
+    avoid: [cybersecurity threat]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      Defined by reference to Regulation (EU) 2019/881. Kept distinct from
+      `significant cyber threat`, which is a separate defined term with its own
+      reporting consequences.
+    origin: [nis2-nl-en]
+
+  - domain: Incidents and threats
+    source_nl: [kwetsbaarheid]
+    target: [vulnerability]
+    sources: [EUR-Lex 2022/2555]
+    origin: [nis2-nl-en]
+
+  # --- Systems and services -------------------------------------------------
+  - domain: Systems and services
+    source_nl: [netwerk- en informatiesystemen]
+    target: [network and information systems]
+    avoid: [network and information system, networks and information systems, IT systems]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      The Directive's title term. `network` stays singular and `systems` plural;
+      the Dutch hyphen in `netwerk-` is a suspended compound and carries no
+      English hyphen.
+    origin: [nis2-nl-en]
+
+  - domain: Systems and services
+    source_nl: [beveiliging van netwerk- en informatiesystemen]
+    target: [security of network and information systems]
+    sources: [EUR-Lex 2022/2555]
+    origin: [nis2-nl-en]
+
+  - domain: Systems and services
+    source_nl: [aanbieder van beheerde diensten]
+    target: [managed service provider]
+    avoid: [provider of managed services, managed services provider]
+    sources: [EUR-Lex 2022/2555]
+    origin: [nis2-nl-en]
+
+  - domain: Systems and services
+    source_nl: [aanbieder van beheerde beveiligingsdiensten]
+    target: [managed security service provider]
+    avoid: [managed security services provider, provider of managed security services]
+    sources: [EUR-Lex 2022/2555]
+    origin: [nis2-nl-en]
+
+  - domain: Systems and services
+    source_nl: [domeinnaamregistratiediensten]
+    target: [domain name registration services]
+    avoid: [domain registration services]
+    sources: [EUR-Lex 2022/2555]
+    origin: [nis2-nl-en]
+
+  - domain: Systems and services
+    source_nl: [registers voor topleveldomeinnamen, register voor topleveldomeinnamen]
+    target: [top-level domain name registries]
+    variants: [TLD name registries]
+    sources: [EUR-Lex 2022/2555]
+    origin: [nis2-nl-en]
+
+  - domain: Systems and services
+    source_nl: [root-naamservers, rootnaamservers]
+    target: [root name servers]
+    sources: [EUR-Lex 2022/2555]
+    origin: [nis2-nl-en]
+
+  # --- Authorities and governance -------------------------------------------
+  - domain: Authorities and governance
+    source_nl: [bevoegde autoriteit]
+    target: [competent authority]
+    avoid: [responsible authority, authorised authority, supervisory authority]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      `supervisory authority` is the GDPR's term for a different body and would
+      mislead a reader who works with both instruments.
+    origin: [nis2-nl-en]
+
+  - domain: Authorities and governance
+    source_nl: [Onze Minister]
+    target: [the Minister]
+    avoid: [Our Minister]
+    sources: [Cyberbeveiligingswet]
+    note: >-
+      The Dutch statutory idiom has the Crown speaking. `Our Minister` is a
+      literalism no English-language practitioner reads; the ministry's own name
+      follows in every occurrence, so `the Minister of ...` is unambiguous.
+      Occurs in 48 rows of this corpus.
+    origin: [nis2-nl-en]
+
+  - domain: Authorities and governance
+    source_nl: [computer security incident response team, CSIRT]
+    target: [CSIRT]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      Kept as the acronym, which is what the Directive uses after Article 11
+      defines it.
+    origin: [nis2-nl-en]
+
+  - domain: Authorities and governance
+    source_nl: [oversightforum]
+    target: [Oversight Forum]
+    sources: [EUR-Lex 2022/2554]
+    note: >-
+      A body of the DORA Regulation (EU) 2022/2554, cited here by cross
+      reference; capitalised as that Regulation capitalises it.
+    origin: [nis2-nl-en]
+
+  # --- Legislative structure ------------------------------------------------
+  - domain: Legislative structure
+    source_nl: [lid]
+    target: [paragraph]
+    avoid: [member, subsection, clause]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      A subdivision of an article. `member` is the literal Dutch sense and is
+      wrong; `subsection` is a common-law drafting term this corpus does not use.
+      Rendered numerically in a citation: `artikel 72, eerste lid` is
+      `Article 72(1)`.
+    origin: [nis2-nl-en]
+
+  - domain: Legislative structure
+    source_nl: [onderdeel]
+    target: [point]
+    avoid: [part, component, item]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      A lettered subdivision of a lid. EUR-Lex uses `point (c)`; in a citation it
+      collapses to `Article 72(1)(c)`.
+    origin: [nis2-nl-en]
+
+  - domain: Legislative structure
+    source_nl: [bijlage]
+    target: [Annex]
+    avoid: [appendix, schedule]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      Capitalised, as EUR-Lex capitalises it. Annexes 1 and 2 are what decide
+      which sector an entity falls in, so the reference has to be findable.
+    origin: [nis2-nl-en]
+
+  - domain: Legislative structure
+    source_nl: [deze wet]
+    target: [this Act]
+    avoid: [this law, this Law]
+    sources: [Cyberbeveiligingswet]
+    note: >-
+      `Act` for a Dutch `wet` in force, capitalised when it refers to this one.
+    origin: [nis2-nl-en]
+
+  - domain: Legislative structure
+    source_nl: [het bepaalde bij of krachtens deze wet]
+    target: [the provisions laid down by or pursuant to this Act]
+    sources: [Cyberbeveiligingswet]
+    note: >-
+      A fixed Dutch legislative formula covering the Act and its delegated
+      instruments together. Translating it piecemeal loses the delegation.
+    origin: [nis2-nl-en]
+
+  - domain: Legislative structure
+    source_nl: [onverminderd]
+    target: [without prejudice to]
+    avoid: [notwithstanding, irrespective of]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      `notwithstanding` reverses the meaning: `onverminderd X` preserves X, it
+      does not override it.
+    origin: [nis2-nl-en]
+
+  - domain: Legislative structure
+    source_nl: [als bedoeld in, bedoeld in]
+    target: [referred to in]
+    avoid: [as meant in, as intended in]
+    sources: [EUR-Lex 2022/2555]
+    origin: [nis2-nl-en]
+
+  - domain: Legislative structure
+    source_nl: [bij algemene maatregel van bestuur]
+    target: [by order in council]
+    variants: [by general administrative order]
+    sources: [Cyberbeveiligingswet]
+    note: >-
+      The Dutch delegated-legislation instrument (AMvB). Lower case, as it is a
+      class of instrument rather than a title.
+    origin: [nis2-nl-en]
+
+  # --- Enforcement ----------------------------------------------------------
+  - domain: Enforcement
+    source_nl: [bindende aanwijzing]
+    target: [binding instruction]
+    avoid: [binding direction, binding designation]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      `aanwijzing` is `designation` elsewhere in this Act (designating an entity
+      as essential), so the enforcement sense is pinned separately to keep the
+      two apart.
+    origin: [nis2-nl-en]
+
+  - domain: Enforcement
+    source_nl: [last onder dwangsom]
+    target: [order subject to a penalty payment]
+    avoid: [penalty payment order, cease and desist order]
+    sources: [Algemene wet bestuursrecht]
+    note: >-
+      A Dutch administrative-law instrument: an order that triggers a running
+      payment if it is not complied with. It is not a fine, which is
+      `bestuurlijke boete`.
+    origin: [nis2-nl-en]
+
+  - domain: Enforcement
+    source_nl: [bestuurlijke boete]
+    target: [administrative fine]
+    avoid: [administrative penalty]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      `penalty` is kept for `last onder dwangsom`, so the two instruments do not
+      collapse into one word.
+    origin: [nis2-nl-en]
+
+  - domain: Enforcement
+    source_nl: [overtreding]
+    target: [infringement]
+    avoid: [violation, offence]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      `offence` implies criminal liability, which this chapter does not create.
+    origin: [nis2-nl-en]
+
+  - domain: Enforcement
+    source_nl: [toezicht]
+    target: [supervision]
+    avoid: [oversight, monitoring]
+    sources: [EUR-Lex 2022/2555]
+    note: >-
+      `oversight` is reserved for the DORA Oversight Forum cited in Article 57.
+    origin: [nis2-nl-en]

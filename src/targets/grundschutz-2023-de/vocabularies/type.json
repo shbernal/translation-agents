@@ -1,0 +1,10 @@
+{
+  "field": "type",
+  "sourceLang": "German",
+  "targetLang": "French",
+  "entries": {
+    "Basis": "Base",
+    "Hoch": "Élevé",
+    "Standard": "Standard"
+  }
+}

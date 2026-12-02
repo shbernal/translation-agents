@@ -1,0 +1,12 @@
+{
+  "field": "appliesTo",
+  "sourceLang": "English",
+  "targetLang": "French",
+  "entries": {
+    "Servers, desktop computers, laptops, tablets, mobile phones, IaaS, PaaS, SaaS": "Serveurs, ordinateurs de bureau, ordinateurs portables, tablettes, téléphones mobiles, IaaS, PaaS, SaaS",
+    "boundary firewalls, desktop computers, laptops, routers, servers, IaaS, PaaS, SaaS": "pare-feu périmétriques, ordinateurs de bureau, ordinateurs portables, routeurs, serveurs, IaaS, PaaS, SaaS",
+    "servers, desktop computers, laptops, tablets, mobile phones, IaaS, PaaS, SaaS": "serveurs, ordinateurs de bureau, ordinateurs portables, tablettes, téléphones mobiles, IaaS, PaaS, SaaS",
+    "servers, desktop computers, laptops, tablets, mobile phones, firewalls, routers, IaaS, PaaS, SaaS": "serveurs, ordinateurs de bureau, ordinateurs portables, tablettes, téléphones mobiles, pare-feu, routeurs, IaaS, PaaS, SaaS",
+    "servers, desktop computers, laptops, tablets, mobile phones, thin clients, IaaS, PaaS, SaaS": "serveurs, ordinateurs de bureau, ordinateurs portables, tablettes, téléphones mobiles, clients légers, IaaS, PaaS, SaaS"
+  }
+}

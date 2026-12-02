@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-This license covers the source code and documentation in this repository.
-
-It does not cover the workbooks and corpora under `data/source/`. Those are
-third-party works (standards bodies, regulators and other publishers) and stay
-under their owners' terms. The Kubernetes glossary under
-`data/source/kubernetes-glossary/` is CC BY 4.0 and carries its own license
-text and attribution. MIT on this repository's code does not relicense any of
-them.

@@ -194,5 +194,11 @@ pages.
 
 ## License
 
-MIT for the code and docs; see [LICENSE](LICENSE). The corpora under
-`data/source/` keep their owners' terms.
+The source code and documentation are MIT; see [LICENSE](LICENSE).
+
+The MIT license does not cover the workbooks and corpora under `data/source/`.
+Those are third-party works (standards bodies, regulators and other
+publishers) and stay under their owners' terms. The Kubernetes glossary under
+`data/source/kubernetes-glossary/` is CC BY 4.0 and carries its own license
+text and attribution. MIT on this repository's code does not relicense any of
+them.
